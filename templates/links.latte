@@ -1,0 +1,7 @@
+{layout 'layout.latte'}
+
+{block content}
+<section class="page-hero shell" aria-labelledby="links-title"><h1 id="links-title">Links</h1><p>{$site['linksNote']}</p></section>
+<section class="site-banner shell" aria-labelledby="site-banner-title"><h2 id="site-banner-title">Site Banner</h2><p>当サイトへのリンクには、こちらのバナーをご利用いただけます。</p><a href="{$site['siteBanner']['href']}" aria-label="{$site['siteBanner']['alt']} トップページ"><img src="{$site['siteBanner']['src']}" width="234" height="60" alt="{$site['siteBanner']['alt']}"></a></section>
+<section class="link-directory shell" aria-label="外部サイトへのリンク"><ul>{foreach $site['links'] as $link}<li><a href="{$link[1]}" target="_blank" rel="noopener noreferrer"><span>{$link[0]}</span><b aria-hidden="true">↗</b></a></li>{/foreach}</ul></section>
+{/block}

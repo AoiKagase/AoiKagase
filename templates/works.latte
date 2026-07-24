@@ -1,0 +1,18 @@
+{layout 'layout.latte'}
+
+{block content}
+<section class="page-hero shell" aria-labelledby="works-title"><h1 id="works-title">Works</h1><p>ゲーム、ソフトウェア、漫画などの制作物です。</p></section>
+<div class="works-page shell">
+    {foreach $site['works'] as $group}
+        <section class="works-category" aria-labelledby="works-category-{$iterator->counter}">
+            <header><h2 id="works-category-{$iterator->counter}">{$group['title']}</h2><p>{$group['source']} / {$group['orderNote']}</p></header>
+            <ul class="works-directory">
+                {foreach $group['items'] as $work}
+                    <li>{if !empty($work['href'])}<a href="{$work['href']}" target="_blank" rel="noopener noreferrer"><span class="works-directory__name">{$work['name']}</span>{if !empty($work['type'])}<span class="works-directory__type">{$work['type']}</span>{/if}{if !empty($work['date'])}<time datetime="{$work['date']}">{$work['date']}</time>{/if}<b aria-hidden="true">↗</b></a>{else}<div class="works-directory__item"><span class="works-directory__name">{$work['name']}</span>{if !empty($work['type'])}<span class="works-directory__type">{$work['type']}</span>{/if}</div>{/if}</li>
+                {/foreach}
+            </ul>
+            {if !empty($group['moreHref'])}<a class="works-more" href="{$group['moreHref']}" target="_blank" rel="noopener noreferrer">その他のAMX Mod X関連 <span aria-hidden="true">↗</span></a>{/if}
+        </section>
+    {/foreach}
+</div>
+{/block}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="index,nofollow,noarchive">
+    <meta name="description" content="{$pageDescription}">
+    {ifset $canonicalPath}<link rel="canonical" href="{$canonicalPath}">{/ifset}
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&family=Share+Tech&display=swap">
+    <link rel="stylesheet" href="/assets/css/site.css?v={$assetVersion}">
+    <title>{$pageTitle} | {$site['siteName']}</title>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+        <a class="site-mark" href="/" aria-label="Aoi.Kagase Works トップページ">
+            <span aria-hidden="true" class="site-mark__pixels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span>Aoi Kagase <b>Works</b></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+            <span class="sr-only">メニューを開く</span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-menu" aria-label="メインナビゲーション">
+            {foreach $site['navigation'] as $item}
+                <a href="{$item['href']}"{if $item['href'] === $pagePath} aria-current="page"{/if}>{$item['label']}</a>
+            {/foreach}
+        </nav>
+    </header>
+    <main id="main-content">
+        {block content}{/block}
+    </main>
+    <footer class="site-footer">
+        <div>
+            <p class="footer-title">Aoi Kagase Works</p>
+            <p>個人運営のソフトウェア・創作活動ポートフォリオ。</p>
+        </div>
+        <div class="footer-socials" aria-label="ソーシャルリンク">
+            {foreach $site['socials'] as $social}
+                <a href="{$social['href']}" target="_blank" rel="noopener noreferrer"><img src="{$social['icon']}" alt="">{$social['label']}</a>
+            {/foreach}
+        </div>
+        <div class="footer-meta">
+            <p>&copy; 2025–2026 Aoi.Kagase</p>
+            <button type="button" class="text-button" data-analytics-preferences>アクセス解析の設定</button>
+        </div>
+    </footer>
+    <section class="consent-panel" data-analytics-consent hidden role="dialog" aria-modal="true" aria-labelledby="analytics-consent-title" tabindex="-1">
+        <h2 id="analytics-consent-title">アクセス解析の設定</h2>
+        <p>Google Analyticsは、許可した場合にのみ利用します。画面の訪問者数は独自集計であり、Google Analyticsとは連携していません。</p>
+        <div><button type="button" data-consent="accept">解析を許可</button><button type="button" class="button-quiet" data-consent="decline">許可しない</button><button type="button" class="text-button" data-analytics-close>閉じる</button></div>
+    </section>
+    <script defer src="/assets/js/site.js" data-analytics-id="{$site['analyticsMeasurementId']}"></script>
+</body>
+</html>

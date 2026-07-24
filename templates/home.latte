@@ -1,0 +1,20 @@
+{layout 'layout.latte'}
+
+{block content}
+<section class="masthead shell" aria-labelledby="home-title">
+    <div class="masthead__identity"><h1 id="home-title" class="sr-only">Aoi Kagase Works トップ</h1><p>ソフトウェア、ゲームMOD、個人サービス、そして気ままな創作を続ける個人サイトです。</p></div>
+    {if $counter['available']}
+        <dl class="counter" aria-label="アクセス数"><div><dt>today</dt><dd>{$counter['today']}</dd></div><div><dt>yesterday</dt><dd>{$counter['yesterday']}</dd></div><div><dt>total</dt><dd>{$counter['total']}</dd></div></dl>
+    {/if}
+</section>
+
+<section class="directory-panel updates-panel shell" aria-labelledby="updates-title">
+        <header class="panel-heading"><span class="panel-heading__list" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><h2 id="updates-title">更新履歴</h2></header>
+        <ul class="updates-list">{foreach $site['updates'] as $update}<li><time datetime="{$update['date']}">{$update['date']}</time><span>{$update['text']}{if $iterator->first}<b class="new-mark">NEW</b>{/if}</span></li>{/foreach}</ul>
+</section>
+
+<section class="home-directory shell" aria-label="活動とサービスへの案内">
+    <div class="route-group"><header><h2>活動先</h2><p>creative &amp; social</p></header><ul class="icon-routes">{foreach $site['activityCategories'] as $category}{foreach $category['activities'] as $activity}<li><a href="{$activity['href']}" target="_blank" rel="noopener noreferrer"><img src="{$activity['icon']}" alt=""><span>{$activity['label']}</span><em>{$category['label']}</em><b aria-hidden="true">↗</b></a></li>{/foreach}{/foreach}</ul></div>
+    <div class="route-group"><header><h2>運営サービス</h2><p>directory</p></header><ul class="text-routes">{foreach $site['services'] as $service}<li><a href="{$service['href']}" target="_blank" rel="noopener noreferrer"><span>{$service['label']}</span><b aria-hidden="true">↗</b></a></li>{/foreach}</ul></div>
+</section>
+{/block}

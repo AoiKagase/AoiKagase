@@ -1,0 +1,24 @@
+{layout 'layout.latte'}
+
+{* THESIS: 個人サイトの更新を、カードではなく日付順の記録簿として読む。 OWN-WORLD: 既存の紙色・ネイビー罫線・青いディレクトリ記法を継承する。 STORY: 訪問者は新しい記事と分類を一目で辿れる。 FIRST VIEWPORT: 見出し、短い説明、直下に最新記事の行を置く。 FORM: 年代順のディレクトリ一覧（候補3 / seed beee9e73）。 *}
+{block content}
+<section class="page-hero shell" aria-labelledby="blog-title"><h1 id="blog-title">Blog</h1><p>制作メモ、日記、サイトに関する記録をまとめます。</p></section>
+<section class="blog-page shell" aria-labelledby="entries-title">
+    <header class="blog-heading"><h2 id="entries-title">Entries</h2><p>{count($posts)}件</p></header>
+    {if $posts}
+        <ol class="blog-directory">
+            {foreach $posts as $post}
+                <li>
+                    <a href="/blog/{$post['permalink']}">
+                        <time datetime="{$post['date']->format('Y-m-d')}">{$post['date']->format('Y.m.d')}</time>
+                        <span><b>{$post['title']}</b>{if $post['summary'] !== ''}<small>{$post['summary']}</small>{/if}</span>
+                        <em>{if $post['categories']}{$post['categories']|implode:', '}{else}Uncategorized{/if}</em><strong aria-hidden="true">→</strong>
+                    </a>
+                </li>
+            {/foreach}
+        </ol>
+    {else}
+        <div class="blog-empty"><p>記事の移行準備中です。公開後は、ここに日付順で表示されます。</p></div>
+    {/if}
+</section>
+{/block}

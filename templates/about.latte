@@ -1,0 +1,8 @@
+{layout 'layout.latte'}
+
+{block content}
+<section class="page-hero shell" aria-labelledby="about-title"><h1 id="about-title">プロフィール</h1><p>作ることを中心に、ゲーム、漫画、アニメ、プログラミングを往復しています。</p></section>
+<section class="profile shell" aria-labelledby="profile-title"><h2 id="profile-title">基本情報</h2><dl>{foreach $site['profile'] as $item}<div><dt>{$item['label']}</dt><dd>{$item['value']}</dd></div>{/foreach}</dl></section>
+<section class="credentials shell" aria-labelledby="credentials-title"><header class="section-heading"><h2 id="credentials-title">資格</h2><p>学習と実務の記録です。</p></header><ul>{foreach $site['qualifications'] as $qualification}<li>{$qualification}</li>{/foreach}</ul></section>
+<section class="machines shell" aria-labelledby="machines-title"><header class="section-heading"><h2 id="machines-title">Machines</h2><p>現在・過去に使用している環境の詳細です。</p></header><div class="machine-list">{foreach $site['machines'] as $machine}<details{if !empty($machine['inactive'])} class="is-inactive"{/if}><summary><span>{$machine['name']}</span><small>{$machine['summary']}{if !empty($machine['inactive'])} / 非稼働{/if}</small></summary><dl>{foreach $machine['items'] as $item}<div><dt>{$item[0]}</dt><dd>{$item[1]}</dd></div>{/foreach}</dl></details>{/foreach}</div></section>
+{/block}

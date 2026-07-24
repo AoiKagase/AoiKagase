@@ -1,0 +1,13 @@
+{layout 'layout.latte'}
+
+{* THESIS: 記事そのものを主役にし、周囲のUIはディレクトリの文脈だけを残す。 OWN-WORLD: 既存の紙色・ネイビー罫線・青いリンクを継承する。 STORY: 訪問者は日時と分類を確認して本文を途切れず読める。 FIRST VIEWPORT: タイトル、メタ情報、要約から本文へ連続して入る。 FORM: 読書用の単一カラム。 *}
+{block content}
+<article class="blog-article shell" aria-labelledby="article-title">
+    <header>
+        <p class="blog-article__back"><a href="/blog/">← Blog一覧へ</a></p>
+        <h1 id="article-title">{$post['title']}</h1>
+        <div class="blog-article__meta"><time datetime="{$post['date']->format('Y-m-d')}">{$post['date']->format('Y.m.d')}</time>{if $post['categories']}<span>{$post['categories']|implode:', '}</span>{/if}</div>
+    </header>
+    <div class="blog-article__body">{$articleHtml|noescape}</div>
+</article>
+{/block}

@@ -1,0 +1,16 @@
+{
+  "name": "aoikagase/works",
+  "description": "Aoi.Kagase Works personal portfolio",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "latte/latte": "^3.0",
+    "league/commonmark": "^2.6",
+    "league/html-to-markdown": "^5.1"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  }
+}

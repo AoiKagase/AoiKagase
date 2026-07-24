@@ -1,0 +1,91 @@
+# Latte版の配置手順
+
+## 必要条件
+
+- PHP 8.2以上（`pdo_sqlite`、`mbstring`、`openssl` を有効化）
+- Webサーバーのドキュメントルートを、このリポジトリの `public/` に設定できること
+- `storage/`、または `AOKAGASE_RUNTIME_DIR` で指定した公開外ディレクトリへPHPが書き込めること
+
+## ローカルで行うこと
+
+```powershell
+composer install --no-dev --optimize-autoloader
+```
+
+`vendor/` を含めてアップロードする。`public/` 以外はWeb公開しない。
+
+ブログ記事は `content/blog/posts/` に置く。これは `public/` の外に配置するため、記事Markdown・下書き・WordPress移行元XMLがURLから直接取得されない。ブログで公開する画像や配布ファイルは `public/uploads/` の用途別ディレクトリに配置する。
+
+記事一覧は `/blog/{slug}` 形式のURLを使う。nginxの既存PHP設定と同じ `server` ブロック内に、次のリライトルールを追加する。
+
+```nginx
+location ~ ^/blog/([a-z0-9-]+)/?$ {
+    rewrite ^/blog/([a-z0-9-]+)/?$ /blog/article.php?slug=$1 last;
+}
+```
+
+設定反映後は `nginx -t` で確認してからnginxをreloadする。リライトルールを追加できない場合でも、`/blog/article.php?slug={slug}` で記事を表示できる。
+
+## 本番環境の設定
+
+環境変数を設定する。
+
+```text
+AOKAGASE_RUNTIME_DIR=/absolute/path/outside/public/aoi-kagase
+AOKAGASE_COUNTER_SECRET=<32バイト以上のランダムな秘密値>
+GA_MEASUREMENT_ID=G-S5PLWYXGSR
+```
+
+ブログ編集画面を使う場合は、`public/` と同階層の `.env` に管理用パスワードの**ハッシュ**を置く（`.env` はGit管理・Web公開しない）。
+
+```text
+AOKAGASE_ADMIN_PASSWORD_HASH='$2y$...'
+AOKAGASE_ADMIN_PATH='writing-room-任意のランダム文字列'
+```
+
+ハッシュは `php -r "echo password_hash('任意のパスワード', PASSWORD_DEFAULT), PHP_EOL;"` で生成する。`AOKAGASE_ADMIN_PATH` は推測しにくい文字列にする。nginxでは実体の `/admin/` を外部から隠し、このパスだけを内部転送する。
+
+```nginx
+location ^~ /writing-room-任意のランダム文字列/ {
+    rewrite ^/writing-room-任意のランダム文字列/(.*)$ /admin/$1 last;
+}
+
+# 直接の /admin/ は外部から到達させない。
+# このPHP用locationは既存の一般的なPHP設定より先に置く。
+location /admin/ { internal; }
+location ~ ^/admin/.+\.php$ {
+    internal;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+```
+
+`writing-room-任意のランダム文字列` は `.env` の `AOKAGASE_ADMIN_PATH` と完全に一致させる。`fastcgi_pass` は既存のPHP-FPMソケットまたはTCP接続設定に合わせて変更する。
+
+管理画面から画像・添付を送信する場合は、nginxの該当する `server` ブロックに上限を設定する。PHP側でも形式を検査し、20 MBを超えるファイルは拒否する。
+
+```nginx
+client_max_body_size 20m;
+```
+
+アップロード先は `public/uploads/blog/YYYY/MM/`。このディレクトリをPHP-FPMの実行ユーザーが作成・書き込みできるようにする。対応形式は画像（JPEG/PNG/GIF/WebP）、PDF、ZIP、7z、MP3/Ogg/WAV、TXTである。
+
+`AOKAGASE_RUNTIME_DIR` を省略した場合は、`public/` の一つ上にある `storage/` を自動作成して使用する。ここにはLatteのコンパイルキャッシュと `counter.sqlite` が保存される。Git管理や公開ディレクトリには置かない。
+
+## 旧カウンターの移行
+
+旧ファイルを公開対象から外したうえで、一回だけ実行する。
+
+```powershell
+php bin/migrate-counter.php path\to\all.dat
+```
+
+スクリプトは最終行の累計値だけをSQLiteへ移す。IPを含む旧ログは新環境へ配置しない。
+
+## 公開前チェック
+
+- `SiteData.php` の代表作URLを、確認済みのリポジトリURLへ設定する。
+- `/`、`/about.php`、`/links.php`、`/blog/` が新しい `public/` のページを返すことを確認する。
+- 初回表示でGoogle Analyticsへの通信がなく、同意後だけ読み込まれることを確認する。
+- モバイル幅、キーボード操作、アクセスカウンターの更新を確認する。

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-24T00:00:00+09:00",
+  "title": "Design System: Aoi Kagase Works",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "oklch(98% .008 255)", "tonalRamp": ["oklch(15% .008 255)", "oklch(27% .008 255)", "oklch(39% .008 255)", "oklch(51% .008 255)", "oklch(63% .008 255)", "oklch(75% .008 255)", "oklch(87% .008 255)", "oklch(98% .008 255)"] },
+      "ink": { "role": "neutral", "displayName": "Deep Navy Ink", "canonical": "oklch(24% .045 267)", "tonalRamp": ["oklch(15% .045 267)", "oklch(27% .045 267)", "oklch(39% .045 267)", "oklch(51% .045 267)", "oklch(63% .045 267)", "oklch(75% .045 267)", "oklch(87% .045 267)", "oklch(95% .045 267)"] },
+      "blue": { "role": "primary", "displayName": "Directory Blue", "canonical": "oklch(49% .17 264)", "tonalRamp": ["oklch(15% .17 264)", "oklch(27% .17 264)", "oklch(39% .17 264)", "oklch(49% .17 264)", "oklch(63% .17 264)", "oklch(75% .17 264)", "oklch(87% .17 264)", "oklch(95% .17 264)"] },
+      "apricot": { "role": "secondary", "displayName": "Apricot Signal", "canonical": "oklch(70% .15 52)", "tonalRamp": ["oklch(15% .15 52)", "oklch(27% .15 52)", "oklch(39% .15 52)", "oklch(51% .15 52)", "oklch(63% .15 52)", "oklch(70% .15 52)", "oklch(87% .15 52)", "oklch(95% .15 52)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Directory Display", "purpose": "Site mark, page titles, section titles, and record names." },
+      "body": { "displayName": "Reading Body", "purpose": "Japanese prose and long-form article content." },
+      "label": { "displayName": "Working Label", "purpose": "Controls, annotations, and supporting UI text." },
+      "meta": { "displayName": "Technical Metadata", "purpose": "Dates, types, categories, and compact directory detail." },
+      "brand": { "displayName": "Site Mark", "purpose": "The compact Aoi Kagase Works identity in the header." },
+      "badge": { "displayName": "Fresh Status", "purpose": "The compact NEW marker for the most recent update." }
+    },
+    "shadows": [
+      { "name": "dialog-offset", "value": "0.35rem 0.35rem 0 var(--blue)", "purpose": "Reserved for the analytics consent dialog in its temporary foreground state." }
+    ],
+    "motion": [
+      { "name": "reduced-scroll", "value": "scroll-behavior: auto", "purpose": "Disable smooth scrolling when the user requests reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "48rem" },
+      { "name": "narrow", "value": "30rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A clear affirmative action in the directory color.",
+      "html": "<button class=\"ds-button-primary\">保存</button>",
+      "css": ".ds-button-primary { min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid var(--blue); border-radius: 1px; background: var(--blue); color: var(--paper); cursor: pointer; font: 700 .875rem 'M PLUS 1p', sans-serif; } .ds-button-primary:hover { background: var(--blue-deep); } .ds-button-primary:focus-visible { outline: .2rem solid var(--apricot); outline-offset: .2rem; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A reversible or secondary action that retains the structural rule.",
+      "html": "<button class=\"ds-button-quiet\">閉じる</button>",
+      "css": ".ds-button-quiet { min-height: 2.75rem; padding: .55rem .8rem; border: 1px solid var(--blue); border-radius: 1px; background: var(--paper); color: var(--ink); cursor: pointer; font: 700 .875rem 'M PLUS 1p', sans-serif; } .ds-button-quiet:hover { background: var(--mist); color: var(--blue); } .ds-button-quiet:focus-visible { outline: .2rem solid var(--apricot); outline-offset: .2rem; }"
+    },
+    {
+      "name": "Directory Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Bold text navigation separated by thin rules and a directional active color.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a href=\"#\">Works</a><a href=\"#\" aria-current=\"page\">Blog</a></nav>",
+      "css": ".ds-nav { display: flex; } .ds-nav a { min-height: 2.75rem; padding: .65rem .95rem; border-left: 1px solid var(--line); color: var(--ink); font: 700 .875rem 'M PLUS 1p', sans-serif; text-decoration: none; } .ds-nav a:hover, .ds-nav a[aria-current='page'] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; } .ds-nav a:focus-visible { outline: .2rem solid var(--apricot); outline-offset: .2rem; }"
+    },
+    {
+      "name": "Directory Row",
+      "kind": "custom",
+      "refersTo": "directory-row",
+      "description": "The signature record link: name first, concise metadata second, direction last.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-name\">Example Work</span><span class=\"ds-row-meta\">software / 2026</span><b aria-hidden=\"true\">↗</b></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: center; min-height: 3.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line-soft); color: var(--ink); text-decoration: none; } .ds-row-name { font: 1.0625rem 'Share Tech', 'M PLUS 1p', sans-serif; } .ds-row-meta { color: var(--muted); font: .8125rem 'Share Tech', sans-serif; white-space: nowrap; } .ds-row b { color: var(--blue); } .ds-row:hover { background: var(--mist); color: var(--blue); } .ds-row:focus-visible { outline: .2rem solid var(--apricot); outline-offset: .2rem; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A square, paper-toned field with a visible focus ring and stable reading contrast.",
+      "html": "<label class=\"ds-field\">タイトル<input value=\"新しい記事\"></label>",
+      "css": ".ds-field { display: grid; gap: .35rem; color: var(--ink); font: 700 .875rem 'M PLUS 1p', sans-serif; } .ds-field input { width: 100%; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 1px; background: var(--surface-input); color: var(--ink); font: 1rem 'M PLUS 1p', sans-serif; } .ds-field input:focus-visible { outline: .2rem solid var(--apricot); outline-offset: .2rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Personal Directory Ledger",
+    "overview": "Aoi Kagase Works presents a maker's games, software, comics, and notes as a continuously maintained directory, not a promotional campaign. Cool paper, navy rules, compact metadata, and blue navigational marks make the work easy to scan while retaining the warmth of a personal archive. The system is deliberately restrained: the content is the personality. It favors modest type scale, direct routes, and low-friction records over oversized statements, card grids, or decorative spectacle.",
+    "keyCharacteristics": ["Paper-like light surfaces with navy structural rules.", "Directory rows and records rather than marketing cards.", "Technical display type used for names, dates, labels, and navigational cues.", "Blue is directional; apricot is reserved for keyboard focus and fresh status."],
+    "rules": [
+      { "name": "Directional Blue Rule", "body": "Use the blue accent for movement, selection, and actionable emphasis; do not use it to fill large decorative areas.", "section": "colors" },
+      { "name": "Modest Headline Rule", "body": "Titles organize the page; they do not become the page's main visual event.", "section": "typography" },
+      { "name": "Record Rhythm Rule", "body": "Group information in rows separated by fine rules, then use generous space only between distinct records or sections.", "section": "layout" },
+      { "name": "Rule-First Depth Rule", "body": "Establish hierarchy with rules and tonal changes before introducing elevation.", "section": "elevation" }
+    ],
+    "dos": ["Do use the cool paper, navy rule, and blue-direction system consistently across public and admin surfaces.", "Do keep controls at least 2.75rem high and retain the Apricot focus outline.", "Do make lists and routes readable as records before adding any decorative treatment.", "Do use responsive stacking for metadata and multi-column groups below 48rem."],
+    "donts": ["Don't turn directory rows into soft, rounded card grids.", "Don't use large hero typography or oversized personal branding.", "Don't use blue as a generic background color or apricot as routine decoration.", "Don't remove borders, focus indication, or meaningful metadata to make the interface look simpler."]
+  }
+}

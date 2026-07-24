@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1); require dirname(__DIR__,2).'/app/bootstrap.php'; require dirname(__DIR__,2).'/app/AdminAuth.php'; require dirname(__DIR__,2).'/app/MarkdownRenderer.php'; AdminAuth::start(); AdminAuth::requireLogin(); AdminAuth::verifyCsrf((string)($_POST['csrf']??'')); header('Content-Type: application/json; charset=UTF-8'); echo json_encode(['html'=>(new MarkdownRenderer())->render((string)($_POST['body']??''))],JSON_UNESCAPED_UNICODE);
