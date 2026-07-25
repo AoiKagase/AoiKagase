@@ -2,5 +2,7 @@ all.dat
 storage/
 /vendor/
 .env
+.env.*
+/public/uploads/
 # Added by code-review-graph
 .code-review-graph/
