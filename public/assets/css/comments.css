@@ -87,6 +87,7 @@
 }
 .comment-form textarea {
     resize: vertical;
+    caret-color: var(--blue);
 }
 .comment-form__hint {
     margin-top: calc(var(--space-xs) * -1);

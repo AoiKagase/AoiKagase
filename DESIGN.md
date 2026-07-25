@@ -19,32 +19,32 @@ colors:
   muted: "oklch(43% .035 264)"
 typography:
   display:
-    fontFamily: '"Share Tech", "M PLUS 1p", sans-serif'
+    fontFamily: '"Share Tech", "Noto Sans JP", "Noto Sans CJK JP", sans-serif'
     fontSize: "1.625rem"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "0.02em"
   body:
-    fontFamily: '"M PLUS 1p", "Noto Sans JP", sans-serif'
+    fontFamily: '"Noto Sans JP", "Noto Sans CJK JP", sans-serif'
     fontSize: "1rem"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.75
   label:
-    fontFamily: '"M PLUS 1p", "Noto Sans JP", sans-serif'
+    fontFamily: '"Noto Sans JP", "Noto Sans CJK JP", sans-serif'
     fontSize: "0.875rem"
     fontWeight: 700
   meta:
-    fontFamily: '"Share Tech", "M PLUS 1p", sans-serif'
+    fontFamily: '"Share Tech", "Noto Sans JP", "Noto Sans CJK JP", sans-serif'
     fontSize: "0.8125rem"
     fontWeight: 400
   brand:
-    fontFamily: '"Share Tech", "M PLUS 1p", sans-serif'
+    fontFamily: '"Share Tech", "Noto Sans JP", "Noto Sans CJK JP", sans-serif'
     fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.045em"
   badge:
-    fontFamily: '"Share Tech", "M PLUS 1p", sans-serif'
+    fontFamily: '"Share Tech", "Noto Sans JP", "Noto Sans CJK JP", sans-serif'
     fontSize: "0.72rem"
     fontWeight: 400
     lineHeight: 1.15
@@ -118,11 +118,11 @@ The palette is a cool, high-legibility writing surface with a single saturated n
 
 ## Typography
 
-**Display Font:** Share Tech, with M PLUS 1p fallback.
+**Display Font:** Share Tech, with Noto Sans JP / Noto Sans CJK JP fallback.
 
-**Body Font:** M PLUS 1p, with Noto Sans JP and system sans-serif fallback.
+**Body Font:** Noto Sans JP, with installed Noto Sans CJK JP and system sans-serif fallback.
 
-**Character:** Share Tech gives directory labels, dates, and work names a precise technical cadence. M PLUS 1p keeps Japanese body copy calm and highly readable at the base size.
+**Character:** Share Tech gives directory labels, dates, and work names a precise technical cadence. Noto Sans JP keeps Japanese body copy stable and highly readable at the base size across Windows and Android.
 
 ### Hierarchy
 
