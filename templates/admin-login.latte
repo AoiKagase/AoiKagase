@@ -13,9 +13,10 @@
 <body>
     <main class="admin-shell">
         <p class="admin-mark">Aoi Kagase Works / Admin</p>
-        <h1>Blog login</h1>
+        <h1>ブログ管理にログイン</h1>
+        <p class="admin-login-intro">記事の作成とコメントの確認を行います。</p>
         {if !$configured}
-            <p class="admin-error" role="alert">`.env` に `AOKAGASE_ADMIN_PASSWORD_HASH` を設定してください。</p>
+            <p class="admin-error" role="alert">管理用パスワードが設定されていません。サーバー管理者が設定を確認してください。</p>
         {else}
             <form class="admin-form" method="post" action="{$adminPath}">
                 <input type="hidden" name="csrf" value="{$csrf}">
@@ -26,10 +27,10 @@
                 {if $error}
                     <p class="admin-error" id="login-error" role="alert">{$error}</p>
                 {/if}
-                <button>ログイン</button>
+                <button type="submit">ブログ管理にログイン</button>
             </form>
         {/if}
-        <p class="admin-return"><a href="/blog/">← Blogへ戻る</a></p>
+        <p class="admin-return"><a href="/blog/">← 公開ブログへ戻る</a></p>
     </main>
 </body>
 </html>

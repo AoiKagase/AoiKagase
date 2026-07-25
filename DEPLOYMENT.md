@@ -63,6 +63,8 @@ location ~ ^/admin/.+\.php$ {
 
 `writing-room-任意のランダム文字列` は `.env` の `AOKAGASE_ADMIN_PATH` と完全に一致させる。`fastcgi_pass` は既存のPHP-FPMソケットまたはTCP接続設定に合わせて変更する。
 
+管理URLは公開ページに表示されない。運用端末では `php bin/admin-url.php` で設定済みのパスを確認できる。完全なURLを表示する場合は `.env` に `AOKAGASE_PUBLIC_URL` を設定する。nginx設定との一致確認は `php bin/admin-url.php --nginx /path/to/nginx.conf` を使う。ログインに5回失敗すると同じ接続元からの試行を15分間停止し、状態は `AOKAGASE_RUNTIME_DIR/admin-login-attempts.json` に保存される。
+
 管理画面から画像・添付を送信する場合は、nginxの該当する `server` ブロックに上限を設定する。PHP側でも形式を検査し、20 MBを超えるファイルは拒否する。
 
 ```nginx
