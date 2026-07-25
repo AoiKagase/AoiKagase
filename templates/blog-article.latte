@@ -9,5 +9,51 @@
         <div class="blog-article__meta"><time datetime="{$post['date']->format('Y-m-d')}">{$post['date']->format('Y.m.d')}</time>{if $post['categories']}<span>{$post['categories']|implode:', '}</span>{/if}</div>
     </header>
     <div class="blog-article__body">{$articleHtml|noescape}</div>
+    <section class="comments" id="comments" aria-labelledby="comments-title">
+        <h2 id="comments-title">コメント</h2>
+        {if $commentNotice}<p class="comment-notice" role="status">{$commentNotice}</p>{/if}
+        {if $comments}
+            <ol class="comment-list">
+                {foreach $comments as $comment}
+                    <li class="comment-item" id="comment-{$comment['id']}" data-depth="{$comment['depth']}">
+                        {if $comment['parentId'] && $comment['parentName']}
+                            <p class="comment-reply-context"><a href="#comment-{$comment['parentId']}">{$comment['parentName']}さんへの返信</a></p>
+                        {/if}
+                        <header>
+                            <b>{$comment['name']}</b>
+                            <time datetime="{$comment['createdAt']}">{$comment['createdAt']|date:'Y年n月j日 H:i'}</time>
+                        </header>
+                        <p>{$comment['body']}</p>
+                        <a class="comment-reply-link" href="/blog/{$post['permalink']}?reply_to={$comment['id']}#comment-form">{$comment['name']}さんに返信</a>
+                    </li>
+                {/foreach}
+            </ol>
+        {else}
+            <p class="comment-empty">まだコメントはありません。最初のコメントを投稿できます。</p>
+        {/if}
+        {if $commentsAvailable}
+            <form class="comment-form" id="comment-form" action="/blog/comment.php" method="post">
+                <input type="hidden" name="csrf" value="{$commentCsrf}">
+                <input type="hidden" name="slug" value="{$post['slug']}">
+                <label for="comment-parent">返信先</label>
+                <select id="comment-parent" name="parent_id">
+                    <option value="0"{if ($commentValues['parentId'] ?? 0) === 0} selected{/if}>新規コメントとして投稿</option>
+                    {foreach $comments as $comment}
+                        <option value="{$comment['id']}"{if $comment['id'] === ($commentValues['parentId'] ?? 0)} selected{/if}>#{$comment['id']} {$comment['name']}さんへの返信</option>
+                    {/foreach}
+                </select>
+                <p class="comment-form__hint">各コメントの「返信」から選ぶこともできます。</p>
+                <label class="comment-trap" aria-hidden="true">Webサイト<input name="website" tabindex="-1" autocomplete="off"></label>
+                <label for="comment-name">表示名</label>
+                <input id="comment-name" name="name" maxlength="40" required autocomplete="name" value="{$commentValues['name']}">
+                <label for="comment-body">コメント</label>
+                <textarea id="comment-body" name="body" rows="6" maxlength="1000" minlength="3" required>{$commentValues['body'] ?? ''}</textarea>
+                <p>投稿内容は承認後に公開されます。</p>
+                <button type="submit">コメントを送信</button>
+            </form>
+        {else}
+            <p class="comment-empty">コメント機能は現在利用できません。時間をおいて再度お試しください。</p>
+        {/if}
+    </section>
 </article>
 {/block}

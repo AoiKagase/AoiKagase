@@ -18,8 +18,18 @@ function site_data(): array
 
 function admin_path(string $target = ''): string
 {
-    $base = '/' . trim((string) (getenv('AOKAGASE_ADMIN_PATH') ?: 'writing-room'), '/') . '/';
+    $configuredPath = trim((string) getenv('AOKAGASE_ADMIN_PATH'), '/');
+    if (!preg_match('/\A[A-Za-z0-9][A-Za-z0-9_-]{0,127}\z/', $configuredPath)) {
+        throw new RuntimeException('Admin path is not configured correctly.');
+    }
+    $base = '/' . $configuredPath . '/';
     return $base . ltrim($target, '/');
+}
+
+function comment_service(): CommentService
+{
+    $root = dirname(__DIR__); $runtime = getenv('AOKAGASE_RUNTIME_DIR') ?: $root . '/storage';
+    return new CommentService(rtrim($runtime, DIRECTORY_SEPARATOR) . '/comments.sqlite', (string) getenv('AOKAGASE_COMMENT_SECRET'), (string) getenv('AOKAGASE_DISCORD_WEBHOOK_URL'));
 }
 
 /** @param array<string, mixed> $parameters */
@@ -36,6 +46,7 @@ function render_page(string $template, array $parameters): void
     $latte->setTempDirectory($cacheDirectory);
     $assetFiles = [
         $root . '/public/assets/css/site.css',
+        $root . '/public/assets/css/comments.css',
         $root . '/public/assets/css/admin-login.css',
         $root . '/public/assets/js/admin-edit.js',
     ];
