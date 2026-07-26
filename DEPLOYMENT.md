@@ -26,6 +26,27 @@ location ~ ^/blog/([a-z0-9-]+)/?$ {
 
 設定反映後は `nginx -t` で確認してからnginxをreloadする。リライトルールを追加できない場合でも、`/blog/article.php?slug={slug}` で記事を表示できる。
 
+## nginxのセキュリティ設定
+
+次を既存の `server` ブロックに統合する。`fastcgi_pass` は環境のPHP-FPM接続先へ置き換える。アップロード配下は常に静的ファイルとして扱うためである。一般PHPのlocationは、後述する管理画面専用locationの**後**に置く。
+
+```nginx
+# .envなどの隠しファイルを公開しない（Let's Encryptのwell-knownは除く）。
+location ~ /\.(?!well-known/) {
+    deny all;
+}
+
+# 管理画面から保存されるファイルをPHPとして実行しない。
+# ^~ により下の一般PHP locationより先に確定する。
+location ^~ /uploads/ {
+    try_files $uri =404;
+    add_header X-Content-Type-Options "nosniff" always;
+}
+
+```
+
+`/uploads/` はPHP、HTML、JavaScript、SVGをアップロード可能形式に加えない。PDF・ZIP・7z・TXTを常にダウンロードにしたい場合は、配布URLを別オリジンに分離するか、対象拡張子に `Content-Disposition: attachment` を追加する。アプリケーション側も動的レスポンスにCSP、`nosniff`、リファラーポリシー、クリックジャッキング防止ヘッダーを付与するが、静的なアップロードには上記nginx設定が必要である。
+
 ## 本番環境の設定
 
 環境変数を設定する。
@@ -57,6 +78,17 @@ location ~ ^/admin/.+\.php$ {
     internal;
     include fastcgi_params;
     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_param HTTPS $https;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+}
+
+# 上記の /admin/ 専用locationより後に置く一般PHP設定。
+# 存在しないPHPファイルをPHP-FPMへ渡さない。
+location ~ \.php$ {
+    try_files $uri =404;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_param HTTPS $https;
     fastcgi_pass unix:/run/php/php8.2-fpm.sock;
 }
 ```
@@ -91,3 +123,6 @@ php bin/migrate-counter.php path\to\all.dat
 - `/`、`/about.php`、`/links.php`、`/blog/` が新しい `public/` のページを返すことを確認する。
 - 初回表示でGoogle Analyticsへの通信がなく、同意後だけ読み込まれることを確認する。
 - モバイル幅、キーボード操作、アクセスカウンターの更新を確認する。
+- `curl -I https://<host>/` で `Content-Security-Policy`、`X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy` が返ることを確認する。
+- `curl -I https://<host>/uploads/blog/<既存ファイル>` で `X-Content-Type-Options: nosniff` が返ることを確認する。
+- `/.env`、`/storage/`、`/admin/`、存在しない`.php`を直接開き、公開されず404または403になることを確認する。

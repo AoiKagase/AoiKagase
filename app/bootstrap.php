@@ -9,6 +9,22 @@ require __DIR__ . '/CounterService.php';
 $envFile = dirname(__DIR__) . '/.env';
 if (is_file($envFile)) foreach (file($envFile, FILE_IGNORE_NEW_LINES) ?: [] as $line) { if (preg_match('/\A\s*([A-Z0-9_]+)=(.*)\z/', $line, $match) && getenv($match[1]) === false) { $value=trim($match[2]); putenv($match[1].'='.trim($value,"\"'")); } }
 
+function apply_security_headers(): void
+{
+    if (PHP_SAPI === 'cli' || headers_sent()) {
+        return;
+    }
+
+    // Markdown is sanitized server-side; this limits the impact if a future output path regresses.
+    header("Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: http: https:; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'none'");
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('X-Frame-Options: DENY');
+    header('Permissions-Policy: accelerometer=(), camera=(), geolocation=(), microphone=(), payment=(), usb=()');
+}
+
+apply_security_headers();
+
 /** @return array<string, mixed> */
 function site_data(): array
 {
