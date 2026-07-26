@@ -1,5 +1,5 @@
 ---
-name: Aoi Kagase Works
+name: Aoi.Kagase Works
 description: A restrained personal portfolio organized as a living technical directory.
 colors:
   paper: "oklch(98% .008 255)"
@@ -77,13 +77,13 @@ components:
     padding: "0.6rem 0.7rem"
 ---
 
-# Design System: Aoi Kagase Works
+# Design System: Aoi.Kagase Works
 
 ## Overview
 
 **Creative North Star: "The Personal Directory Ledger"**
 
-Aoi Kagase Works presents a maker's games, software, comics, and notes as a continuously maintained directory, not a promotional campaign. Cool paper, navy rules, compact metadata, and blue navigational marks make the work easy to scan while retaining the warmth of a personal archive.
+Aoi.Kagase Works presents a maker's games, software, comics, and notes as a continuously maintained directory, not a promotional campaign. Cool paper, navy rules, compact metadata, and blue navigational marks make the work easy to scan while retaining the warmth of a personal archive.
 
 The system is deliberately restrained: the content is the personality. It favors modest type scale, direct routes, and low-friction records over oversized statements, card grids, or decorative spectacle.
 

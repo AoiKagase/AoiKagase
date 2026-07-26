@@ -7,3 +7,5 @@ storage/
 # Added by code-review-graph
 .code-review-graph/
 .tokensave/
+/content/blog/posts
+/.vs
