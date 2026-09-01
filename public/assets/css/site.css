@@ -36,3 +36,15 @@
 .admin-post-empty { padding:var(--space-md) var(--space-sm); color:var(--muted); font-size:var(--type-label); }
 
 .admin-shell textarea { caret-color: var(--blue); }
+
+.blog-good { margin-top:var(--space-xl); padding-block:var(--space-lg); border-block:1px solid var(--line); }
+.blog-good form { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm) var(--space-md); }
+.blog-good button { display:inline-flex; min-height:var(--control-min); align-items:center; gap:.45rem; padding:.55rem .9rem; border:1px solid var(--blue); border-radius:1px; background:var(--paper); color:var(--blue-deep); font:inherit; font-weight:700; cursor:pointer; }
+.blog-good button:hover:not(:disabled) { background:var(--mist); color:var(--blue); }
+.blog-good button[aria-pressed="true"],.blog-good button[aria-pressed="true"]:hover { background:var(--blue); color:var(--paper); }
+.blog-good button:focus-visible { outline:.2rem solid var(--apricot); outline-offset:.2rem; }
+.blog-good button:disabled { border-color:var(--line); background:var(--surface-inactive); color:var(--ink-inactive); cursor:not-allowed; }
+.blog-good svg { width:1.25rem; height:1.25rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.blog-good__count { min-width:1.5ch; font-family:"Share Tech","Noto Sans JP",sans-serif; font-variant-numeric:tabular-nums; text-align:right; }
+.blog-good__status { flex:1 1 15rem; margin:0; color:var(--muted); font-size:var(--type-meta); }
+.blog-good form[aria-busy="true"] button { cursor:wait; }

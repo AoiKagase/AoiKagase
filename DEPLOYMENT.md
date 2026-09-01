@@ -54,6 +54,7 @@ location ^~ /uploads/ {
 ```text
 AOKAGASE_RUNTIME_DIR=/absolute/path/outside/public/aoi-kagase
 AOKAGASE_COUNTER_SECRET=<32バイト以上のランダムな秘密値>
+AOKAGASE_GOOD_SECRET=<32バイト以上のランダムな秘密値>
 GA_MEASUREMENT_ID=G-S5PLWYXGSR
 ```
 
@@ -105,7 +106,9 @@ client_max_body_size 20m;
 
 アップロード先は `public/uploads/blog/YYYY/MM/`。このディレクトリをPHP-FPMの実行ユーザーが作成・書き込みできるようにする。対応形式は画像（JPEG/PNG/GIF/WebP）、PDF、ZIP、7z、MP3/Ogg/WAV、TXTである。
 
-`AOKAGASE_RUNTIME_DIR` を省略した場合は、`public/` の一つ上にある `storage/` を自動作成して使用する。ここにはLatteのコンパイルキャッシュと `counter.sqlite` が保存される。Git管理や公開ディレクトリには置かない。
+`AOKAGASE_RUNTIME_DIR` を省略した場合は、`public/` の一つ上にある `storage/` を自動作成して使用する。ここにはLatteのコンパイルキャッシュ、`counter.sqlite`、Good票の `goods.sqlite` が保存される。`AOKAGASE_GOOD_SECRET` を省略した場合は同じ場所に `good-secret.key` が自動生成される。PHP実行ユーザーが書き込めるようにし、Git管理や公開ディレクトリには置かない。
+
+Goodはブラウザの匿名Cookie単位で1記事1票として扱う。DBにはCookieの生値ではなくHMACだけを保存するが、Cookieを削除した場合や別ブラウザ・別端末は別訪問者となる。
 
 ## 旧カウンターの移行
 
@@ -123,6 +126,7 @@ php bin/migrate-counter.php path\to\all.dat
 - `/`、`/about.php`、`/links.php`、`/blog/` が新しい `public/` のページを返すことを確認する。
 - 初回表示でGoogle Analyticsへの通信がなく、同意後だけ読み込まれることを確認する。
 - モバイル幅、キーボード操作、アクセスカウンターの更新を確認する。
+- ブログ記事末尾のGoodを登録・解除し、再読み込み後も件数と押下状態が保持されることを確認する。
 - `curl -I https://<host>/` で `Content-Security-Policy`、`X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy` が返ることを確認する。
 - `curl -I https://<host>/uploads/blog/<既存ファイル>` で `X-Content-Type-Options: nosniff` が返ることを確認する。
 - `/.env`、`/storage/`、`/admin/`、存在しない`.php`を直接開き、公開されず404または403になることを確認する。

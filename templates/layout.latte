@@ -54,6 +54,6 @@
         <p>Google Analyticsは、許可した場合にのみ利用します。画面の訪問者数は独自集計であり、Google Analyticsとは連携していません。</p>
         <div><button type="button" data-consent="accept">解析を許可</button><button type="button" class="button-quiet" data-consent="decline">許可しない</button><button type="button" class="text-button" data-analytics-close>閉じる</button></div>
     </section>
-    <script defer src="/assets/js/site.js" data-analytics-id="{$site['analyticsMeasurementId']}"></script>
+    <script defer src="/assets/js/site.js?v={$assetVersion}" data-analytics-id="{$site['analyticsMeasurementId']}"></script>
 </body>
 </html>

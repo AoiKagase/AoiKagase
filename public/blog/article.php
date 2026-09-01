@@ -27,6 +27,8 @@ if (!hash_equals($post['permalink'], $slug)) {
 
 $commentsService = comment_service();
 try { $comments = $commentsService->approved($post['slug']); $commentsAvailable = $commentsService->available(); } catch (Throwable) { $comments = []; $commentsAvailable = false; }
+$goodService = good_service();
+try { $goodState = $goodService->state($post['slug']); } catch (Throwable) { $goodState = ['available' => false, 'count' => 0, 'pressed' => false]; }
 $commentValues = $commentsService->flash('values') ?: ['name' => '', 'body' => ''];
 if (!array_key_exists('parentId', $commentValues)) {
     $replyToInput = $_GET['reply_to'] ?? 0;
@@ -45,5 +47,9 @@ render_page('blog-article.latte', [
     'commentNotice' => $commentsService->flash('notice'),
     'commentValues' => $commentValues,
     'commentsAvailable' => $commentsAvailable,
+    'goodState' => $goodState,
+    'goodCsrf' => $goodState['available'] ? $goodService->csrf() : '',
+    'goodNotice' => $goodService->flash('notice'),
+    'goodAction' => '/blog/good.php',
     'articleHtml' => (new MarkdownRenderer())->render($post['body']),
 ]);

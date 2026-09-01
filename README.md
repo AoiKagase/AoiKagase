@@ -33,6 +33,10 @@
 ## 🚧 Currently Working On
 - 学生時代に開発したMediaPlayer X-Arkの第二世代開発
 
+## Blog Good
+
+ブログ記事末尾のGoodは、ブラウザへ保存する匿名Cookie単位で1記事1票です。もう一度押すと解除できます。Cookieを削除した場合や別のブラウザ・端末から利用した場合は別の訪問者として扱われます。票は公開外の `storage/goods.sqlite`（または `AOKAGASE_RUNTIME_DIR/goods.sqlite`）へ保存され、Cookieの生値は保存しません。
+
 ---
 <a href="https://github.com/anuraghazra/github-readme-stats">
   <img align="left" src="https://github-readme-stats.vercel.app/api?username=AoiKagase&count_private=true&show_icons=true&locale=ja&theme=dark" />

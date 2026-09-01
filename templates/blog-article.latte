@@ -9,6 +9,19 @@
         <div class="blog-article__meta"><time datetime="{$post['date']->format('Y-m-d')}">{$post['date']->format('Y.m.d')}</time>{if $post['categories']}<span>{$post['categories']|implode:', '}</span>{/if}</div>
     </header>
     <div class="blog-article__body">{$articleHtml|noescape}</div>
+    <section class="blog-good" id="good" aria-label="この記事へのGood">
+        <form method="post" action="{$goodAction}" data-good-form>
+            <input type="hidden" name="csrf" value="{$goodCsrf}">
+            <input type="hidden" name="slug" value="{$post['slug']}">
+            <input type="hidden" name="active" value="{$goodState['pressed'] ? '0' : '1'}" data-good-active>
+            <button type="submit" aria-pressed="{$goodState['pressed'] ? 'true' : 'false'}"{if !$goodState['available']} disabled{/if} data-good-button>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5 11 3.8c.5-1 1.7-1.4 2.7-.9.8.4 1.2 1.3 1 2.2l-.8 3.4h4.6c1.7 0 2.9 1.6 2.4 3.2l-1.8 6A3 3 0 0 1 16.2 20H7.5m0-9.5V20H3v-9.5h4.5Z"/></svg>
+                <span>Good</span>
+                <span class="blog-good__count" data-good-count>{$goodState['count']}</span>
+            </button>
+            <p class="blog-good__status" role="status" aria-live="polite" data-good-status>{if !$goodState['available']}Good機能は現在利用できません。{elseif $goodNotice}{$goodNotice}{/if}</p>
+        </form>
+    </section>
     <section class="comments" id="comments" aria-labelledby="comments-title">
         <h2 id="comments-title">コメント</h2>
         {if $commentNotice}<p class="comment-notice" role="status">{$commentNotice}</p>{/if}

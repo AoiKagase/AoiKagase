@@ -56,6 +56,40 @@
   }));
   preferenceButtons.forEach((button) => button.addEventListener('click', () => openPanel(button)));
   closeButton?.addEventListener('click', closePanel);
+  document.querySelectorAll('[data-good-form]').forEach((form) => {
+    const button = form.querySelector('[data-good-button]');
+    const count = form.querySelector('[data-good-count]');
+    const active = form.querySelector('[data-good-active]');
+    const status = form.querySelector('[data-good-status]');
+    if (!button || !count || !active || !status) return;
+
+    form.addEventListener('submit', async (event) => {
+      if (typeof window.fetch !== 'function') return;
+      event.preventDefault();
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      status.textContent = '送信しています…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: {Accept: 'application/json'},
+          body: new FormData(form),
+        });
+        const payload = await response.json();
+        if (!response.ok || payload.ok !== true) throw new Error(payload.message || 'Goodを更新できませんでした。');
+        const pressed = payload.pressed === true;
+        count.textContent = String(payload.count);
+        button.setAttribute('aria-pressed', String(pressed));
+        active.value = pressed ? '0' : '1';
+        status.textContent = payload.message;
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'Goodを更新できませんでした。ページを再読み込みして再試行してください。';
+      } finally {
+        button.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && panel && !panel.hidden) closePanel();
     if (event.key !== 'Tab' || !panel || panel.hidden) return;

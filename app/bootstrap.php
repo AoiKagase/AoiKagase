@@ -5,6 +5,7 @@ use Latte\Engine;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 require __DIR__ . '/CounterService.php';
+require_once __DIR__ . '/GoodService.php';
 
 $envFile = dirname(__DIR__) . '/.env';
 if (is_file($envFile)) foreach (file($envFile, FILE_IGNORE_NEW_LINES) ?: [] as $line) { if (preg_match('/\A\s*([A-Z0-9_]+)=(.*)\z/', $line, $match) && getenv($match[1]) === false) { $value=trim($match[2]); putenv($match[1].'='.trim($value,"\"'")); } }
@@ -48,6 +49,14 @@ function comment_service(): CommentService
     return new CommentService(rtrim($runtime, DIRECTORY_SEPARATOR) . '/comments.sqlite', (string) getenv('AOKAGASE_COMMENT_SECRET'), (string) getenv('AOKAGASE_DISCORD_WEBHOOK_URL'));
 }
 
+
+function good_service(): GoodService
+
+{
+    $root = dirname(__DIR__); $runtime = getenv('AOKAGASE_RUNTIME_DIR') ?: $root . '/storage';
+    return new GoodService(rtrim($runtime, DIRECTORY_SEPARATOR) . '/goods.sqlite', (string) getenv('AOKAGASE_GOOD_SECRET'), 'aokagase_good_visitor');
+}
+
 /** @param array<string, mixed> $parameters */
 function render_page(string $template, array $parameters): void
 {
@@ -65,6 +74,7 @@ function render_page(string $template, array $parameters): void
         $root . '/public/assets/css/comments.css',
         $root . '/public/assets/css/admin-login.css',
         $root . '/public/assets/js/admin-edit.js',
+        $root . '/public/assets/js/site.js',
     ];
     $assetVersion = max(array_map(static fn(string $file): int => is_file($file) ? filemtime($file) : 0, $assetFiles));
     $latte->render($root . '/templates/' . $template, $parameters + ['site' => site_data(), 'assetVersion' => (string) $assetVersion]);
