@@ -3,6 +3,7 @@ storage/
 /vendor/
 .env
 .env.*
+/app/SiteData.php.bak
 /public/uploads/
 # Added by code-review-graph
 .code-review-graph/
