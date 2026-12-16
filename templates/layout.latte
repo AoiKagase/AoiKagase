@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="index,nofollow,noarchive">
     <meta name="description" content="{$pageDescription}">
+    {if str_starts_with($pagePath, '/blog/')}<link rel="alternate" type="application/rss+xml" title="{$site['siteName']} | Blog" href="/blog/rss.php">{/if}
     {ifset $canonicalPath}<link rel="canonical" href="{$canonicalPath}">{/ifset}
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

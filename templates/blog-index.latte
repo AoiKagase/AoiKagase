@@ -2,7 +2,7 @@
 
 {* THESIS: 個人サイトの更新を、カードではなく日付順の記録簿として読む。 OWN-WORLD: 既存の紙色・ネイビー罫線・青いディレクトリ記法を継承する。 STORY: 訪問者は新しい記事と分類を一目で辿れる。 FIRST VIEWPORT: 見出し、短い説明、直下に最新記事の行を置く。 FORM: 年代順のディレクトリ一覧（候補3 / seed beee9e73）。 *}
 {block content}
-<section class="page-hero shell" aria-labelledby="blog-title"><h1 id="blog-title">Blog</h1><p>制作メモ、日記、サイトに関する記録をまとめます。</p></section>
+<section class="page-hero shell" aria-labelledby="blog-title"><h1 id="blog-title">Blog</h1><p>制作メモ、日記、サイトに関する記録をまとめます。</p><p><a href="/blog/rss.php">RSSで購読</a></p></section>
 <section class="blog-page shell" aria-labelledby="entries-title">
     <header class="blog-heading"><h2 id="entries-title">Entries</h2><p>{count($posts)}件</p></header>
     {if $posts}

@@ -26,6 +26,14 @@ location ~ ^/blog/([a-z0-9-]+)/?$ {
 
 設定反映後は `nginx -t` で確認してからnginxをreloadする。リライトルールを追加できない場合でも、`/blog/article.php?slug={slug}` で記事を表示できる。
 
+### ブログのRSS
+
+`.env` または環境変数に `AOKAGASE_PUBLIC_URL=https://本番ホスト名` を設定する。HTTP(S)のサイトURLのみ指定でき、パス・クエリ・認証情報は含めない。RSS内の記事URLをこの値から生成するため、アクセス時のHostヘッダーには依存しない。未設定または形式が不正な場合、RSSは503を返す。
+
+購読URLは `/blog/rss.php`。追加のリライトルールは不要。公開済み記事の最新20件を、新しい順にタイトル・概要・記事URL・公開日付きでRSS 2.0配信する。下書き・未来日記事・本文は含めない。ブログ一覧の「RSSで購読」から開けるほか、ブログページのHTMLに自動検出用リンクを出力する。
+
+配置後は `/blog/rss.php` が200と `Content-Type: application/rss+xml; charset=UTF-8` を返し、記事リンクが本番ドメインになっていることを確認する。ローカルの検証は `php tests/blog-rss-smoke.php` で実行する。
+
 ## nginxのセキュリティ設定
 
 次を既存の `server` ブロックに統合する。`fastcgi_pass` は環境のPHP-FPM接続先へ置き換える。アップロード配下は常に静的ファイルとして扱うためである。一般PHPのlocationは、後述する管理画面専用locationの**後**に置く。

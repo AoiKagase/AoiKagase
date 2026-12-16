@@ -122,6 +122,7 @@ return [
         ['label' => 'PAINT CHAT', 'href' => 'https://draw.aokaga.work/'],
     ],
     'updates' => [
+        ['date' => '2026-10-16', 'text' => 'ブログにRSS機能を追加'],
         ['date' => '2026-07-23', 'text' => 'サイトデザイン変更'],
         ['date' => '2026-02-28', 'text' => 'バナー追加、サービス追加'],
         ['date' => '2026-02-26', 'text' => '誕生日'],
