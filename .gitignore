@@ -1,12 +1,39 @@
-all.dat
-storage/
-/vendor/
+# --- 秘密情報 ---
+# 実ファイルはGitへ追加しない。.env.example だけは共有する。
 .env
 .env.*
+!.env.example
 /app/SiteData.php.bak
+
+# --- 依存パッケージ・ランタイム生成物 ---
+/vendor/
+/storage/
+
+# --- 公開アップロード領域（管理画面から保存） ---
 /public/uploads/
-# Added by code-review-graph
-.code-review-graph/
-.tokensave/
-/content/blog/posts
-/.vs
+
+# --- 旧カウンターの生ログ（訪問者IPを含む。移行後は削除） ---
+all.dat
+
+# --- ブログ ---
+# 公開記事は公開コンテンツなのでGitで共有し、追跡したままにする。
+# 下書きと移行アーカイブ、移行用の作業領域は公開リポジトリに置かない。
+/content/blog/drafts/
+/content/blog/comments/
+/content/blog/imports/
+
+# --- 旧サイトのバックアップ ---
+# phpinfo()・Twig v3.0.0・訪問者IP 1001件を含むため追跡しない
+/backup/
+
+# --- ローカル開発ツール ---
+/.agents/
+/.code-review-graph/
+/.codex/
+/.focalspan/
+/.focalspan.json
+/.serena/
+/.tokensave/
+/.vs/
+/.vscode/
+
